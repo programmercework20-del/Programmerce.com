@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  /* No hardcoded colors here initially, managed via CSS variables below */
+  --font-sans: 'Inter', sans-serif;
+}
+
+:root {
+  /* Light Mode - Holographic Silver */
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-primary: #0EA5E9;
+  /* Sky 500 */
+  --color-primary-rgb: 14, 165, 233;
+  --color-secondary: #6366F1;
+  /* Indigo 500 */
+  --color-accent: #E0F2FE;
+  --color-text-main: #0F172A;
+  --color-text-muted: #475569;
+  --color-border: #E2E8F0;
+}
+
+.dark {
+  /* Dark Mode - Aurora Void */
+  --color-background: #0B0F19;
+  /* Deep Void */
+  --color-surface: #111827;
+  /* Gray 900 */
+  --color-primary: #22D3EE;
+  /* Cyan 400 (Neon) */
+  --color-primary-rgb: 34, 211, 238;
+  --color-secondary: #A78BFA;
+  /* Violet 400 */
+  --color-accent: #164E63;
+  /* Cyan 900 */
+  --color-text-main: #F0F9FF;
+  /* Sky 50 */
+  --color-text-muted: #94A3B8;
+  /* Slate 400 */
+  --color-border: #1E293B;
+  /* Slate 800 */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased text-[var(--color-text-main)] bg-[var(--color-background)] transition-colors duration-300;
+  }
+}
